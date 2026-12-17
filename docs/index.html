@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jovin Nehemiah | 1st Birthday</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080808;
+ color:#f8e4a2;
+ font-family:Georgia,serif;
+ text-align:center;
+}
+.hero{
+ min-height:100vh;
+ padding:55px 18px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ background:radial-gradient(circle,#44300c,#100d08 65%,#000);
+ overflow:hidden;
+}
+.crown{font-size:65px;animation:float 3s infinite}
+h1{
+ font-size:clamp(35px,9vw,65px);
+ color:#f5cf67;
+ text-shadow:0 0 20px #d99c23;
+ margin:15px 0;
+}
+h2{color:#f5cf67}
+.gold{color:#ffe6a0}
+.line{
+ width:150px;height:2px;
+ background:linear-gradient(90deg,transparent,gold,transparent);
+ margin:20px auto;
+}
+p{line-height:1.8}
+button{
+ background:linear-gradient(135deg,#fff0ae,#b77b13);
+ border:1px solid #ffe5a0;
+ color:#241500;
+ padding:13px 24px;
+ border-radius:30px;
+ font-size:16px;
+ cursor:pointer;
+ margin:8px;
+}
+section{
+ padding:55px 18px;
+ border-top:1px solid #70531c;
+}
+.countdown{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:25px 0;
+}
+.timebox{
+ background:#201707;
+ border:1px solid #b88a30;
+ border-radius:12px;
+ padding:16px 10px;
+ min-width:72px;
+}
+.timebox strong{
+ display:block;
+ font-size:28px;
+ color:#ffdf83;
+}
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ max-width:600px;
+ margin:25px auto;
+}
+.photo{
+ min-height:155px;
+ border:1px solid #b88a30;
+ border-radius:12px;
+ background:linear-gradient(135deg,#30220d,#100d08);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#eacb80;
+}
+.photo img{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ border-radius:12px;
+}
+.card{
+ max-width:500px;
+ margin:20px auto;
+ padding:25px;
+ border:1px solid #b88a30;
+ border-radius:16px;
+ background:#171108;
+}
+footer{padding:30px;color:#b99b5d}
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-15px)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+ <div class="crown">👑</div>
+ <p class="gold">YOU ARE CORDIALLY INVITED</p>
+ <div class="line"></div>
+
+ <h1>JOVIN<br>NEHEMIAH</h1>
+
+ <h2>1st Birthday Celebration</h2>
+
+ <div class="line"></div>
+
+ <p>A little prince is turning ONE!</p>
+
+ <h2>14 • FEBRUARY • 2027</h2>
+ <p>Sunday | 6:00 PM – 8:00 PM</p>
+
+ <button onclick="document.getElementById('music').play()">
+ 🎵 Play Birthday Music
+ </button>
+
+ <audio id="music" loop>
+   <source src="birthday.mp3" type="audio/mpeg">
+ </audio>
+
+ <p>Scroll Down ↓</p>
+</div>
+
+<section>
+ <h2>✨ COUNTDOWN ✨</h2>
+ <p>Our Special Celebration Begins In</p>
+
+ <div class="countdown">
+  <div class="timebox"><strong id="days">00</strong>Days</div>
+  <div class="timebox"><strong id="hours">00</strong>Hours</div>
+  <div class="timebox"><strong id="minutes">00</strong>Minutes</div>
+  <div class="timebox"><strong id="seconds">00</strong>Seconds</div>
+ </div>
+ <p id="message"></p>
+</section>
+
+<section>
+ <h2>📸 OUR LITTLE PRINCE</h2>
+ <p>Beautiful Memories of Jovin</p>
+
+ <div class="gallery">
+  <div class="photo">👑 Add Photo 1</div>
+  <div class="photo">🎂 Add Photo 2</div>
+  <div class="photo">❤️ Add Photo 3</div>
+  <div class="photo">✨ Add Photo 4</div>
+ </div>
+</section>
+
+<section>
+ <h2>🎉 CELEBRATION DETAILS</h2>
+
+ <div class="card">
+  <h2>📅 DATE</h2>
+  <p>14 February 2027</p>
+
+  <h2>⏰ TIME</h2>
+  <p>6:00 PM – 8:00 PM</p>
+
+  <h2>📍 VENUE</h2>
+  <p>2/1575, Kamarajar Nagar,<br>Sivakasi</p>
+
+  <button onclick="window.open('https://www.google.com/maps/search/?api=1&query=2%2F1575+Kamarajar+Nagar+Sivakasi','_blank')">
+   📍 Open Google Maps
+  </button>
+ </div>
+</section>
+
+<section>
+ <h2>💌 WITH LOVE</h2>
+ <p>
+ Your presence will make our celebration<br>
+ more beautiful and memorable.
+ </p>
+ <h2>JOVIN NEHEMIAH</h2>
+ <p>Thank You ❤️</p>
+</section>
+
+<footer>
+ Made with ❤️ for Jovin's First Birthday
+</footer>
+
+<script>
+function updateCountdown(){
+ const target = new Date("2027-02-14T18:00:00+05:30").getTime();
+ const now = Date.now();
+ const diff = target-now;
+
+ if(diff<=0){
+  document.getElementById("days").textContent="00";
+  document.getElementById("hours").textContent="00";
+  document.getElementById("minutes").textContent="00";
+  document.getElementById("seconds").textContent="00";
+  document.getElementById("message").textContent="🎉 Celebration Time!";
+  return;
+ }
+
+ document.getElementById("days").textContent=Math.floor(diff/86400000);
+ document.getElementById("hours").textContent=Math.floor(diff%86400000/3600000);
+ document.getElementById("minutes").textContent=Math.floor(diff%3600000/60000);
+ document.getElementById("seconds").textContent=Math.floor(diff%60000/1000);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
